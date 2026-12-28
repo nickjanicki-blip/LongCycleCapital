@@ -149,6 +149,7 @@ function FxTab({ fx, isOwner, inputs, saveInputs }) {
   return (
     <>
       <div style={{ fontFamily: F.sans, fontSize: 12.5, color: C.muted, marginBottom: 14 }}>
+        {fx.ratesSource === 'bulk' && <span style={{ color: C.orange }}>BIS rate API unavailable; policy rates from the BIS bulk file. </span>}
         Risk {fx.riskPct}% standard / {fx.fatPct}% fat pitch. {fx.regimeNote} Layer 1: policy-rate gap at a 24-month extreme and not narrowing for 6 months, plus your guidance confirmation. Direction always fades the crowded side of CFTC positioning.
       </div>
       {fx.pairs.map(p => (
